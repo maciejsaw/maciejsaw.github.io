@@ -33,7 +33,15 @@ function init() {
 
 function prepareChannelData() {
     //we use DOM elements to get video IDs
+    // The archived Sky News stream is private. Start on the adjacent series channel.
     $initialChannel = $AllChannelsData.find('.channel-item.current');
+    if ($initialChannel.find('.channel-name').text().trim() === 'SKY NEWS LIVE') {
+        var seriesChannel = $initialChannel.next();
+        if (seriesChannel.find('.channel-name').text().trim() === 'SERIES NOSTALGIA') {
+            $initialChannel.removeClass('current');
+            $initialChannel = seriesChannel.addClass('current');
+        }
+    }
     console.log($initialChannel);
 
     //we hide uneeded links and data in DOM, so that we can keep edit them in Webflow but they won't be shown for users
@@ -173,14 +181,13 @@ function playChannelXinPlayerY(channelData, playerObject) {
     if (!playerObject || !channelData.find('.video-item').length) return;
     var videoToLoad = calculateSeekToTime(channelData);
     if (!videoToLoad) return;
+    var playerNumber = playerObject.getIframe().id;
+    clearTimeout(errorTimers[playerNumber]);
     playerObject.loadVideoById({
         'videoId': videoToLoad.videoId,
         'startSeconds': videoToLoad.seekToTime,
         'suggestedQuality': 'default'
     });
-
-    var playerContainer = $(playerObject.getIframe());
-    var playerNumber = playerContainer.attr('id');
 
     //mark upcoming loaded video as current in UI
     channelData.find('.video-item.current').removeClass('current');
@@ -429,24 +436,22 @@ function playAnotherVideoInPlayerX(playerObject) {
 }
 
 //removing videos on error form playlist
-var errorTimeout;
+var errorTimers = {};
 function removeCurrentVideoFromPlaylistAndPlayAnother(playerObject) {
-    //debouncing error just in case
-    clearTimeout(errorTimeout);
+    var playerNumber = playerObject.getIframe().id;
+    var failedVideo = $AllChannelsData.find('.video-item.' + playerNumber).first();
+    if (!failedVideo.length) return;
+    clearTimeout(errorTimers[playerNumber]);
 
-    errorTimeout = setTimeout(function(){
-        console.log('error, removing video from playlist...');
-
-        var playerContainer = $(playerObject.getIframe());
-
-        var playerNumber = playerContainer.attr('id');
-        var channelData = getChannelDataForPlayer(playerNumber);
-
-        //unmark the ended video so that its not current
-        channelData.find('.video-item.current').removeClass('current').remove();
-
-        playChannelXinPlayerY(channelData, ytPlayers[playerNumber]);
-    }, 700);
+    errorTimers[playerNumber] = setTimeout(function() {
+        // Ignore an error queued before this player changed channels.
+        if (!failedVideo.hasClass(playerNumber)) return;
+        var channelData = failedVideo.closest('.channel-item');
+        failedVideo.remove();
+        if (channelData.find('.video-item').length) {
+            playChannelXinPlayerY(channelData, playerObject);
+        }
+    }, 350);
 }
 
 function toggleTransformHamburgerIconToCloseIcon() {
