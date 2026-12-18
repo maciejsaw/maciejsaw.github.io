@@ -1,7 +1,8 @@
 :root {
-  --home-gutter: clamp(22px, 7vw, 100px);
-  --home-inset: max(var(--home-gutter), 50% - 560px);
   --tile-margin: max(3%, 50% - 600px);
+  /* 9% of the card width, capped at 1200px × .09 */
+  --tile-padding: min(8.46%, 108px);
+  --home-inset: calc(var(--tile-margin) + var(--tile-padding));
   --radius-card: clamp(18px, 2.2vw, 28px);
   --radius-media: clamp(10px, 1.3vw, 16px);
   --radius-control: 12px;
@@ -16,7 +17,7 @@
 .design-skills p{margin:0 0 20px}
 .design-skills .button, .protovibe a.button{background:#273ce8;color:white;display:inline-block;text-decoration:none;padding:13px 23px;font-weight:bold;font-size:14px}
 .design-skills .button:hover, .protovibe a.button:hover{text-decoration:none;background:#1427c8}
-.design-skills .tile{border-radius:var(--radius-card);overflow:hidden;background-size:cover;background-position:center;margin:26px var(--tile-margin);padding-inline:calc(var(--home-inset) - var(--tile-margin));min-height:clamp(400px,42vw,540px)}
+.design-skills .tile{border-radius:var(--radius-card);overflow:hidden;background-size:cover;background-position:center;margin:26px var(--tile-margin);padding-inline:var(--tile-padding);min-height:clamp(400px,42vw,540px)}
 .design-skills .music{background-image:linear-gradient(90deg,#0b0b1280,transparent),url(../images/music.jpg);color:white}
 .design-skills .strategy{background-image:url(../images/strategy-background.jpg)}
 .design-skills .coding{color:white;background-image:linear-gradient(90deg,#111019ed,#111019ad 43%,transparent 72%),url(../images/coding.jpg)}
@@ -54,7 +55,7 @@
 }
 @media(max-width:767px){
   .film-fade {
-    margin-inline:calc(-1 * var(--home-gutter));
+    margin-inline:calc(-1 * var(--home-inset));
     mask-image:linear-gradient(to right,transparent,#000 22% 78%,transparent);
   }
   #skills .for-film { margin:0 auto; }
@@ -92,8 +93,9 @@
 .projects .button.is-black:hover { background:#323245; }
 .design-skills .testing>div{max-width:565px}
 @media(max-width:767px){
+:root { --tile-padding:clamp(22px,6vw,46px); }
 .design-skills{width:100%;margin-bottom:20px}
-.design-skills section{flex-direction:column;justify-content:center;align-items:start;padding:46px var(--home-gutter);min-height:0}
+.design-skills section{flex-direction:column;justify-content:center;align-items:start;padding:46px var(--home-inset);min-height:0}
 .design-skills .tile{margin-block:16px;padding-block:40px}
 .design-skills .tools{margin:22px auto 0;gap:14px 6px;width:min(100%,340px)}
 .design-skills .testing img{width:66px;margin-bottom:24px}
@@ -128,6 +130,51 @@
 .work-overview header h1, .subpage-heading__h, .contact-heading{font-weight:700;font-size:clamp(32px,4vw,46px);letter-spacing:-.04em;text-wrap:balance;line-height:1.18;margin:0 0 15px}
 .work-overview .career{max-width:980px;width:92%;margin:48px auto 80px;background:repeating-linear-gradient(90deg,#e9eaf2 0 1px,transparent 1px 15.3846%);padding:4px 0 10px}
 .work-overview .axis{display:flex;justify-content:space-between;padding-right:5%;font-size:12px;color:#686878;background:white;padding-bottom:12px;font-variant-numeric:tabular-nums}
+.career.months .axis { display:grid; grid-template-columns:repeat(6,2fr) 1fr; padding-right:0; }
+.career.months .axis span:last-child { justify-self:end; }
+.career.months .job {
+  margin-left:calc(var(--start) * 100% / 156);
+  width:calc(var(--length) * 100% / 156);
+}
+.career.months .brand { width:100%; }
+.career.months .bugbug { position:relative; padding:0; display:grid; grid-template-columns:24fr 9fr 49fr; grid-template-rows:100%; }
+.bugbug .period {
+  position:relative;
+  border:0;
+  padding:0;
+  height:100%;
+  min-width:0;
+  background:transparent;
+  cursor:help;
+}
+.bugbug .freelance { background:repeating-linear-gradient(135deg,#472d811d 0 2px,transparent 2px 6px); }
+.bugbug .period:first-child { border-radius:var(--radius-control) 0 0 var(--radius-control); }
+.bugbug .period:nth-child(3) { border-radius:0 var(--radius-control) var(--radius-control) 0; }
+.bugbug .period:focus-visible { outline:2px solid #273ce8; }
+.bugbug .period::after {
+  content:attr(aria-label);
+  position:absolute;
+  bottom:calc(100% + 6px);
+  left:50%;
+  transform:translateX(-50%);
+  color:white;
+  background:#151426;
+  font:500 12px/1.5 Poppins,sans-serif;
+  padding:7px 12px;
+  border-radius:8px;
+  white-space:nowrap;
+  pointer-events:none;
+  visibility:hidden;
+  z-index:2;
+}
+.bugbug .period:last-of-type::after { left:auto; right:0; transform:none; }
+.bugbug .period:is(:hover,:focus)::after { visibility:visible; }
+.bugbug:has(.period:hover) .period:focus:not(:hover)::after { visibility:hidden; }
+.bugbug img { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); pointer-events:none; }
+@media(max-width:600px){
+  .career.months .brand:not(.bugbug) { padding-inline:3px; }
+  .bugbug .period::after { white-space:normal; width:136px; }
+}
 .work-overview .job{display:flex;align-items:center;gap:15px;margin:10px 0 10px calc(var(--start)*7.6923%);width:calc(100% - var(--start)*7.6923%);font-size:12px}
 .work-overview .brand{height:50px;width:calc(var(--length)*100% / (13 - var(--start)));display:flex;align-items:center;justify-content:center;padding:0 10px;background:white;border-radius:var(--radius-control);box-shadow:0 4px 15px #10144014,0 1px 3px #1014400d}
 .work-overview .brand img{max-width:100%;height:auto;max-height:37px;object-fit:contain}
@@ -197,13 +244,14 @@
 }
 
 .work-overview.protovibe { padding-top:clamp(32px, 4vw, 56px); }
-.protovibe-brand {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:18px;
-  font-weight:700;
-  letter-spacing:-.6px;
+img.protovibe-brand {
+  display:block;
+  box-sizing:border-box;
+  width:182px;
+  height:auto;
+  padding:13px 18px;
+  border-radius:10px;
+  background:#080808;
 }
 .protovibe .project-title { text-wrap:balance; }
 .protovibe a.button { margin-top:6px; }
