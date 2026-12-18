@@ -93,10 +93,14 @@
 .projects canvas {
   position:absolute;
   --wave-depth:25%;
-  inset:calc(-0.4 * var(--wave-depth)) 0 auto;
+  --wave-extra:50px;
+  inset:calc(-0.4 * var(--wave-depth) - var(--wave-extra)) 0 auto;
   width:100%;
-  height:calc(1.4 * var(--wave-depth));
+  height:calc(1.4 * var(--wave-depth) + 2 * var(--wave-extra));
   pointer-events:none;
+}
+@media(min-width:768px) and (max-width:1199px){
+  .projects canvas { transform:translateY(-28px); }
 }
 .projects h2, .projects p { text-align:center; text-wrap:balance; }
 .project-links { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
@@ -108,7 +112,7 @@
 .design-skills section{flex-direction:column;justify-content:center;align-items:start;padding:46px var(--home-inset);min-height:0}
 .design-skills .tile{min-height:0;margin-block:16px;padding-block:40px}
 .design-skills .tools{margin:22px auto 0;gap:14px 6px;width:min(100%,340px)}
-.design-skills .tile.projects { padding-block:100px; }
+.design-skills .tile.projects { padding-block:132px; }
 .projects canvas { --wave-depth:96px; }
 .design-skills .illustrated-skill > :first-child { width:66px; margin-bottom:24px; }
 .design-skills .coding{background-image:linear-gradient(#12111ad9,#12111ab5),url(../images/coding.jpg)}
