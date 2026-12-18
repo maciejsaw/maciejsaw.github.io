@@ -249,7 +249,19 @@
   justify-content: center;
   padding: clamp(32px, 6vh, 80px) var(--home-inset) clamp(56px, 10vh, 120px);
 }
-.hero__container { height: auto; padding: 0; max-width: none; }
+.hero-particles {
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  width:min(46%,940px);
+  height:96%;
+  pointer-events:none;
+}
+@media (max-width:767px) {
+  .hero-particles { width:54%; top:26%; height:50%; }
+}
+.hero__container { position:relative; height: auto; padding: 0; max-width: none; }
 .hero__centered { width: 100%; max-width: none; }
 .hero__header {
   font-size: clamp(2.125rem, 1.25rem + 4.5vw, 5.75rem);

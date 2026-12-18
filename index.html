@@ -22,6 +22,7 @@
   <meta name="twitter:image:alt" content="Maciej Sawicki — Principal Product Designer">
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <meta content="Webflow" name="generator">
+  <link rel="preload" href="images/hero-x.png" as="image">
   <link href="css/normalize.css" rel="stylesheet" type="text/css">
   <link href="css/webflow.css" rel="stylesheet" type="text/css">
   <link href="css/maciej-sawicki-ux-designer-more.webflow.css" rel="stylesheet" type="text/css">
@@ -33,23 +34,10 @@
   <link rel="icon" href="images/favicon-rounded.png" sizes="64x64" type="image/png">
   <link rel="icon" href="images/favicon.svg" sizes="any" type="image/svg+xml">
   <link href="images/webclip.png" rel="apple-touch-icon">
-  <link href="css/design-portfolio.css?v=media-polish" rel="stylesheet">
+  <link href="css/design-portfolio.css?v=hero-x" rel="stylesheet">
 </head>
 <body>
   <div class="body-wrapper">
-    <div class="hero__background-effect">
-      <div class="background-effect-code-embed w-embed"><canvas id="map"></canvas>
-        <style>
-canvas#map {
-   width: 100%;
-   height: 100%;
-   padding: 0;
-   margin: 0;
-   overflow: hidden;
-}
-</style>
-      </div>
-    </div>
     <nav class="navbar w-clearfix">
       <div class="navbar__leftside">
         <a href="index.html" aria-current="page" class="navbar__logo-link w-inline-block w--current">
@@ -76,6 +64,8 @@ canvas#map {
       </div>
     </nav>
     <div class="hero">
+      <canvas class="hero-particles" aria-hidden="true"></canvas>
+      <script src="custom-effects-v2.js?v=hero-x" async></script>
       <div class="hero__container">
         <div class="hero__centered">
           <h1 class="hero__header">Designing user<strong>‑</strong>friendly products through UX research</h1>
@@ -185,8 +175,5 @@ canvas#map {
   gtag('js', new Date());
   gtag('config', 'UA-17049710-1');
 </script>
-  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r72/three.min.js"></script>
-  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.18.0/TweenMax.min.js"></script>
-  <script type="text/javascript" src="https://maciejsawicki.com/custom-effects-v2.js"></script>
 </body>
 </html>
