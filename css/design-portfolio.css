@@ -147,9 +147,16 @@
 
 }
 
-.work-overview.protovibe { border-top:1px solid #e9eaf2; }
-.protovibe #protovibe-title { margin:0 0 24px; }
-.protovibe #protovibe-title img { display:block; filter:brightness(0); }
+.work-overview.protovibe { padding-top:clamp(32px, 4vw, 56px); }
+.protovibe-brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:18px;
+  font-weight:700;
+  letter-spacing:-.6px;
+}
+.protovibe .project-title { text-wrap:balance; }
 .protovibe a.button { margin-top:6px; }
 .protovibe figure img { margin-top:0; }
 .protovibe figure { margin-bottom:0; }
