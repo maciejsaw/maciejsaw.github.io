@@ -31,18 +31,20 @@
 
     // Sample the X on a square screen grid with a row at each viewport edge.
     const scaleY = height / 212;
-    const scaleX = Math.min(width / 210, scaleY);
+    const inset = parseFloat(getComputedStyle(canvas).getPropertyValue('--pan-inset')) || 0;
+    const scaleX = Math.min((width - inset) / 210, scaleY);
     const rows = Math.max(1, Math.round(height / Math.max(4, scaleX * 1.5)));
     const pitch = height / rows;
     size = pitch * 0.58;
     points = [];
     // The ink in the original mask spans x = 358…581. Crop the right arms.
-    const centerX = width - 84 * scaleX;
+    const centerX = width - inset - 84 * scaleX;
     for (let row = 0; row <= rows; row++) {
       const y = row * pitch;
       const sourceY = Math.round(120 + (y - height / 2) / scaleY);
       for (let x = width; x >= 0; x -= pitch) {
         const sourceX = Math.round(470 + (x - centerX) / scaleX);
+        if (sourceX >= mask.width) continue;
         if (sourceX < 358) break;
         if (pixels[(sourceY * mask.width + sourceX) * 4 + 3] < 128) continue;
         points.push({

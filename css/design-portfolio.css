@@ -244,6 +244,7 @@
 
 .home-intro {
   position:relative;
+  overflow-x:clip;
   display:flex;
   flex-direction:column;
   min-height:100vh;
@@ -265,7 +266,16 @@
   pointer-events:none;
 }
 @media (max-width:767px) {
-  .hero-particles { width:66%; }
+  /* Leave room for the crossing of the X at the end of the pan. */
+  .hero-particles { width:86%; --pan-inset:42px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hero-particles {
+    animation:hero-pan 7s ease-out forwards;
+  }
+}
+@keyframes hero-pan {
+  to { transform:translateX(100px); }
 }
 .hero__container { position:relative; height: auto; padding: 0; max-width: none; }
 .hero__centered { width: 100%; max-width: none; }
