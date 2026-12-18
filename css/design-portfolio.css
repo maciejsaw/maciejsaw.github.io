@@ -1,3 +1,8 @@
+:root {
+  --radius-card: clamp(18px, 2.2vw, 28px);
+  --radius-media: clamp(10px, 1.3vw, 16px);
+  --radius-control: 12px;
+}
 
 .design-skills *{box-sizing:border-box}
 .design-skills{margin:0;color:#101014;font:15px/1.8 Poppins,sans-serif}
@@ -6,9 +11,9 @@
 .design-skills h2{font-size:clamp(27px,3vw,38px);letter-spacing:-1px;line-height:1.25;margin:0 0 20px;text-wrap:balance}
 .design-skills section>div{max-width:470px}
 .design-skills p{margin:0 0 20px}
-.design-skills .button{background:#273ce8;color:white;border-radius:7px;display:inline-block;text-decoration:none;padding:13px 23px;font-weight:bold;font-size:14px}
+.design-skills .button{background:#273ce8;color:white;display:inline-block;text-decoration:none;padding:13px 23px;font-weight:bold;font-size:14px}
 .design-skills .button:hover{background:#1427c8}
-.design-skills .tile{border-radius:32px;overflow:hidden;background-size:cover;background-position:center;margin:26px 0;min-height:clamp(400px,42vw,540px)}
+.design-skills .tile{border-radius:var(--radius-card);overflow:hidden;background-size:cover;background-position:center;margin:26px 0;min-height:clamp(400px,42vw,540px)}
 .design-skills .music{background-image:linear-gradient(90deg,#0b0b1280,transparent),url(../images/music.jpg);color:white}
 .design-skills .strategy{background-image:url(../images/strategy-background.jpg)}
 .design-skills .coding{color:white;background-image:linear-gradient(90deg,#111019ed,#111019ad 43%,transparent 72%),url(../images/coding.jpg)}
@@ -24,7 +29,7 @@
 .design-skills .testing>div{max-width:565px}
 @media(max-width:760px){
 .design-skills section{flex-direction:column;justify-content:center;align-items:start;padding:46px 6%;min-height:0}
-.design-skills .tile{border-radius:22px;margin:16px 0;padding:40px 7%}
+.design-skills .tile{margin:16px 0;padding:40px 7%}
 .design-skills .tools{margin:22px auto 0;gap:12px 4px;width:100%}
 .design-skills .tools b{font-size:13px}
 .design-skills .tools img{width:29px}
@@ -49,7 +54,7 @@
 .work-overview ul{padding-left:19px;margin:0}
 .work-overview li{margin:6px 0}
 .work-overview figure{width:min(92%,1080px);margin:0 auto 36px}
-.work-overview figure .screen{overflow:hidden;border-radius:8px;box-shadow:0 4px 20px #11112a14,0 0 0 1px #11112a14}
+.work-overview figure .screen{overflow:hidden;box-shadow:0 4px 20px #11112a14,0 0 0 1px #11112a14}
 .work-overview figure img{display:block;width:100%;height:auto;margin-top:-6.15%}
 .work-overview figcaption{text-wrap:balance;font-size:13px;color:#686870;text-align:center;margin:12px auto 0;max-width:660px}
 .work-overview footer{max-width:620px;margin:48px auto 0;padding:0 22px}
@@ -57,11 +62,11 @@
 .work-overview h2 + p{margin-top:5px}
 .work-overview{padding-top:0}
 .work-overview header{max-width:620px;margin:auto;padding:0 22px;font-size:16px;line-height:1.65}
-.work-overview header h1{font-size:clamp(32px,4vw,46px);letter-spacing:-1.6px;text-wrap:balance;line-height:1.18;margin:0 0 15px}
+.work-overview header h1, .subpage-heading__h, .contact-heading{font-weight:700;font-size:clamp(32px,4vw,46px);letter-spacing:-.04em;text-wrap:balance;line-height:1.18;margin:0 0 15px}
 .work-overview .career{max-width:980px;width:92%;margin:48px auto 80px;background:repeating-linear-gradient(90deg,#e9eaf2 0 1px,transparent 1px 15.3846%);padding:4px 0 10px}
 .work-overview .axis{display:flex;justify-content:space-between;padding-right:5%;font-size:12px;color:#686878;background:white;padding-bottom:12px;font-variant-numeric:tabular-nums}
 .work-overview .job{display:flex;align-items:center;gap:15px;margin:10px 0 10px calc(var(--start)*7.6923%);width:calc(100% - var(--start)*7.6923%);font-size:12px}
-.work-overview .brand{height:50px;width:calc(var(--length)*100% / (13 - var(--start)));display:flex;align-items:center;justify-content:center;padding:0 10px;background:white;border-radius:12px;box-shadow:0 4px 15px #10144014,0 1px 3px #1014400d}
+.work-overview .brand{height:50px;width:calc(var(--length)*100% / (13 - var(--start)));display:flex;align-items:center;justify-content:center;padding:0 10px;background:white;border-radius:var(--radius-control);box-shadow:0 4px 15px #10144014,0 1px 3px #1014400d}
 .work-overview .brand img{max-width:100%;height:auto;max-height:37px;object-fit:contain}
 @media(max-width:760px){
 .work-overview .career{margin:28px auto 48px}
@@ -74,3 +79,56 @@
 
 .design-skills{position:relative}
 .work-overview h2{line-height:1.4}
+
+.hero {
+  height: auto;
+  min-height: 88vh;
+  min-height: 88svh;
+  justify-content: center;
+  padding: clamp(32px, 6vh, 80px) clamp(22px, 7vw, 100px) clamp(56px, 10vh, 120px);
+}
+.hero__container { height: auto; padding: 0; max-width: 1120px; }
+.hero__centered { width: 100%; max-width: none; }
+.hero__header {
+  font-size: clamp(2.125rem, 1.25rem + 4.5vw, 5.75rem);
+  font-weight: 700;
+  letter-spacing: -.05em;
+  line-height: 1.09;
+  max-width: 11em;
+  text-wrap: balance;
+  margin-bottom: clamp(20px, 2.4vw, 34px);
+}
+.hero__header strong { font-weight: inherit; }
+.hero__subtext { text-wrap: pretty; }
+@media (max-width: 767px) {
+
+  .hero__button-link { margin-top: 18px; }
+}
+
+.subpage-heading { max-width:620px; margin:auto; padding:0 22px; }
+.subpage-heading__h { text-align:left; }
+.contact-heading { margin:0 0 40px; }
+.contact-wrapper { padding:32px 16px; }
+@media (max-width:767px) {
+  #projects .work-overview, .subpage-heading { padding-top:clamp(32px,9vw,56px); }
+  .work-overview p { text-wrap:pretty; }
+}
+@media (max-width: 390px) {
+  .navbar__logo { padding:0 6px; }
+  .navbar__menu { padding:0 8px 0 0; gap:clamp(8px,3vw,12px); }
+  .navbar__link { margin:0; white-space:nowrap; }
+  .navbar__link-text { font-size:clamp(12px,3.55vw,14px); }
+  .embed-logo { width:clamp(72px,23vw,90px); }
+}
+
+.music-intro-text { max-width:620px; padding-inline:22px; text-align:left; line-height:1.65; }
+.card { border-radius:var(--radius-card); }
+.work-overview figure .screen, .portfolio-standard-image, .portfolio__img,
+.portfolio-video-image-background, .screencast-video, .screencast-video__embed,
+.portfolio-embed__holder, .portfolio-embed__iframe { border-radius:var(--radius-media); }
+.button, .ghost-button, .skills__learn-more-link, .submenu__nav-filter-button { border-radius:var(--radius-control); }
+.tag { border-radius:6px; }
+@media (max-width: 479px) {
+  .hero__header { font-size:clamp(2.125rem, 9.4vw, 2.6rem); }
+  .design-skills .tools { column-gap:0; }
+}
