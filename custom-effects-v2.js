@@ -8,12 +8,19 @@
   let frame, introStart, pixels;
   let width, height, size;
   let pointer;
-  const radius = 90;
 
   function repel(event) {
     if (event.pointerType !== 'mouse' || motion.matches || !points.length ||
         canvas.style.opacity === '0') return;
-    pointer = { x: event.clientX, y: event.clientY, time: performance.now() };
+    const { clientX: x, clientY: y, timeStamp: time } = event;
+    const elapsed = pointer ? time - pointer.time : Infinity;
+    // Ease in from a small nudge to a full flight at 2 CSS pixels per millisecond.
+    const speed = elapsed < 80
+      ? Math.hypot(x - pointer.x, y - pointer.y) / Math.max(1, elapsed)
+      : 0;
+    const ratio = Math.min(speed / 2, 1);
+    const strength = ratio * ratio * (3 - 2 * ratio);
+    pointer = { x, y, time, strength, radius: 24 + 66 * strength };
     if (!frame) {
       frame = requestAnimationFrame(draw);
     }
@@ -37,6 +44,7 @@
       const x = point.x + scatter * point.dx;
       const y = point.y + scatter * point.dy;
       if (pointer && !point.flight) {
+        const { radius, strength } = pointer;
         const dx = x + size / 2 + rect.left - pointer.x;
         const dy = y + size / 2 + rect.top - pointer.y;
         const distance = Math.sqrt(dx * dx + dy * dy);
@@ -44,9 +52,11 @@
           const angle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 2.9;
           point.flight = {
             start: time, duration: 950 + Math.random() * 650,
-            range: (90 + Math.random() * 150) * Math.sqrt(1 - distance / radius),
+            peak: 0.48 - 0.28 * strength,
+            range: (90 + Math.random() * 150) * (0.08 + 0.92 * strength)
+              * Math.sqrt(1 - distance / radius),
             dx: Math.cos(angle), dy: Math.sin(angle),
-            turns: 2 + Math.random() * 3
+            turns: 1 + strength * (1 + Math.random() * 3)
           };
         }
       }
@@ -54,10 +64,10 @@
       if (flight && time < flight.start + flight.duration) {
         moving = true;
         const t = (time - flight.start) / flight.duration;
-        // A quick dart outward, then a slower return along a wavering path.
-        const travel = flight.range * (t < 0.2
-          ? 1 - (1 - t / 0.2) ** 3
-          : (1 + Math.cos(Math.PI * (t - 0.2) / 0.8)) / 2);
+        const peak = flight.peak;
+        const travel = flight.range * (t < peak
+          ? 1 - (1 - t / peak) ** 3
+          : (1 + Math.cos(Math.PI * (t - peak) / (1 - peak))) / 2);
         const sway = travel * 0.16 * Math.sin(t * flight.turns * 2 * Math.PI);
         ctx.fillRect(x + travel * flight.dx - sway * flight.dy,
           y + travel * flight.dy + sway * flight.dx, size, size);
@@ -92,7 +102,10 @@
     // The ink in the original mask spans x = 358…581. Crop the right arms.
     const viewportWidth = canvas.parentElement.clientWidth;
     const desktopOffset = viewportWidth >= 1024 ? 0.1 * 224 * scale : 0;
-    const centerX = width - Math.min(viewportWidth * 0.28, 84 * scale) + desktopOffset;
+    // On phones, keep the crossing outside the right edge to clear the copy.
+    const centerX = viewportWidth < 768
+      ? width + 55 * scale
+      : width - Math.min(viewportWidth * 0.28, 84 * scale) + desktopOffset;
     for (let row = 0; row <= rows; row++) {
       const y = row * pitch;
       const sourceY = Math.round(120 + (y - height / 2) / scale);
