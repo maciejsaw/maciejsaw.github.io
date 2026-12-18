@@ -76,9 +76,10 @@
     mask-image:linear-gradient(to right,transparent,#000 22% 78%,transparent);
   }
 }
+.design-skills .soft { background-color:#fafafa; }
+.soft .tools, .soft .film-fade, .soft.testing img { mix-blend-mode:multiply; }
 .design-skills .tile.projects {
   position:relative;
-  background:#fafafa;
   padding-block:clamp(84px,10vw,125px);
   justify-content:center;
   align-items:center;
@@ -86,9 +87,10 @@
 }
 .projects canvas {
   position:absolute;
-  inset:0 0 auto;
+  --wave-depth:25%;
+  inset:calc(-2 * var(--wave-depth)) 0 auto;
   width:100%;
-  height:25%;
+  height:calc(3 * var(--wave-depth));
   pointer-events:none;
 }
 .projects h2, .projects p { text-align:center; text-wrap:balance; }
@@ -102,7 +104,7 @@
 .design-skills .tile{min-height:0;margin-block:16px;padding-block:40px}
 .design-skills .tools{margin:22px auto 0;gap:14px 6px;width:min(100%,340px)}
 .design-skills .tile.projects { padding-block:100px; }
-.projects canvas { height:96px; }
+.projects canvas { --wave-depth:96px; }
 .design-skills .illustrated-skill > :first-child { width:66px; margin-bottom:24px; }
 .design-skills .coding{background-image:linear-gradient(#12111ad9,#12111ab5),url(../images/coding.jpg)}
 .design-skills .strategy{background-position:30% center}
@@ -278,3 +280,26 @@ img.protovibe-brand {
 #projects .card__text-near-image { width:100%; max-width:620px; padding-inline:22px; }
 #projects .card__content > .card__image-main { width:var(--project-media); max-width:none; }
 #projects .card__image-main .card__image-main { max-width:100%; }
+
+.protovibe .plugin-bonus {
+  display:grid;
+  grid-template-columns:auto 1fr auto auto;
+  align-items:center;
+  gap:clamp(10px,2vw,16px);
+  padding:18px clamp(14px,3vw,22px);
+  border-radius:var(--radius-media);
+  background:#f5f5f7;
+  color:#24242b;
+  font-weight:400;
+}
+.plugin-bonus .figma-mark {
+  width:18px;
+  height:26px;
+  mix-blend-mode:multiply;
+  background:url(../images/tools-1.png) -23px -28px / 238px auto no-repeat;
+}
+.protovibe .plugin-bonus:is(:hover,:focus-visible) {
+  background:#eeeef1;
+  text-decoration:none;
+}
+.plugin-bonus:is(:hover,:focus-visible) strong:last-child { text-decoration:underline; }
