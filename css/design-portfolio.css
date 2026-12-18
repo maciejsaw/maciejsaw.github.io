@@ -63,10 +63,9 @@
   #skills .skills__section.for-video-editing { min-height:0; padding-block:46px; }
 }
 .design-skills .tile.projects {
-  --art-height:clamp(150px,17vw,235px);
   position:relative;
   background:#fafafa;
-  padding-block:var(--art-height) 42px;
+  padding-block:clamp(84px,10vw,125px);
   justify-content:center;
   align-items:center;
   text-align:center;
@@ -75,7 +74,7 @@
   position:absolute;
   inset:0 0 auto;
   width:100%;
-  height:var(--art-height);
+  height:25%;
   pointer-events:none;
 }
 .projects h2, .projects p { text-align:center; text-wrap:balance; }
@@ -89,6 +88,8 @@
 .design-skills section{flex-direction:column;justify-content:center;align-items:start;padding:46px var(--home-inset);min-height:0}
 .design-skills .tile{min-height:0;margin-block:16px;padding-block:40px}
 .design-skills .tools{margin:22px auto 0;gap:14px 6px;width:min(100%,340px)}
+.design-skills .tile.projects { padding-block:100px; }
+.projects canvas { height:96px; }
 .design-skills .testing img{width:66px;margin-bottom:24px}
 .design-skills .coding{background-image:linear-gradient(#12111ad9,#12111ab5),url(../images/coding.jpg)}
 .design-skills .strategy{background-position:30% center}
