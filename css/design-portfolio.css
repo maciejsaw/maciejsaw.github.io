@@ -392,7 +392,7 @@ img.protovibe-brand {
   .ai-repeat::before { content:"↺ "; font-size:20px; }
 }
 
-.client-quote { margin:0 auto 36px; max-width:92%; text-align:center; }
+.client-quote { margin:32px auto 14px; max-width:100%; text-align:center; }
 .client-quote img {
   display:block;
   margin:auto;
