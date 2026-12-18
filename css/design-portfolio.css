@@ -165,14 +165,14 @@
 .work-overview .career{max-width:980px;width:92%;margin:48px auto 120px;background:repeating-linear-gradient(90deg,#e9eaf2 0 1px,transparent 1px 15.3846%);padding:4px 0 10px}
 .work-overview .axis{display:flex;justify-content:space-between;padding-right:5%;font-size:12px;color:#686878;background:white;padding-bottom:12px;font-variant-numeric:tabular-nums}
 .career.months .axis { display:grid; grid-template-columns:repeat(6,2fr) 1fr; padding-right:0; }
-.career.months .axis span:last-child { justify-self:end; }
+/* Jan 2014 through Dec 2026, counting both boundary months of each job. */
 .career.months .job {
   margin-left:calc(var(--start) * 100% / 156);
   width:calc(var(--length) * 100% / 156);
 }
 .career.months .job.bugbug {
   display:grid;
-  grid-template-columns:minmax(0,24fr) 9fr 49fr;
+  grid-template-columns:minmax(0,25fr) 9fr 48fr;
   gap:0;
 }
 .career.months .brand {
