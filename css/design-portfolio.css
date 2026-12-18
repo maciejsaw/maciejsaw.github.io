@@ -45,7 +45,19 @@
 .design-skills .testing img{width:16%}
 @media(min-width:768px){
   .design-skills .testing img { order:1; transform:scaleX(-1); }
-  #skills .for-film { order:1; margin:0 auto; }
+  .film-fade { order:1; flex:1; min-width:260px; padding-block:110px; margin-block:-110px; }
+  #skills .for-film { margin:0 auto; }
+}
+.film-fade {
+  mask-image:linear-gradient(to bottom,transparent,#000 24% 76%,transparent);
+  pointer-events:none;
+}
+@media(max-width:767px){
+  .film-fade {
+    margin-inline:calc(-1 * var(--home-gutter));
+    mask-image:linear-gradient(to right,transparent,#000 22% 78%,transparent);
+  }
+  #skills .for-film { margin:0 auto; }
 }
 .design-skills .tile.projects {
   --art-height:clamp(150px,22vw,265px);
