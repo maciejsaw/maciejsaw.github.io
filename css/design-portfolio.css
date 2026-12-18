@@ -49,19 +49,21 @@
 #skills .skills__container { max-width:none; }
 .design-skills .illustrated-skill > :first-child { flex:none; width:16%; }
 .design-skills .illustrated-skill > :last-child { flex:1; max-width:565px; }
-.film-fade {
-  overflow:hidden;
+.film-slot {
   position:relative;
   aspect-ratio:1 / 1.5;
-  mask-image:linear-gradient(transparent,#000 24% 76%,transparent);
   pointer-events:none;
 }
-.film-fade .for-film {
+.film-fade {
   position:absolute;
-  inset:0;
-  width:100%;
+  inset:0 -50%;
+  overflow:hidden;
+  mask-image:linear-gradient(transparent,#000 24% 76%,transparent);
+}
+.film-fade .for-film {
+  width:50%;
   height:100%;
-  margin:0;
+  margin:0 auto;
 }
 .film-fade .skills__film-image-3d {
   position:absolute;
@@ -71,10 +73,7 @@
   background-size:80%;
 }
 @media(max-width:767px){
-  .film-fade {
-    aspect-ratio:1;
-    mask-image:linear-gradient(to right,transparent,#000 22% 78%,transparent);
-  }
+  .film-fade .for-film { transform:translateX(16px); }
 }
 .design-skills .soft { background-color:#fafafa; }
 .soft .tools, .soft .film-fade, .soft.testing img { mix-blend-mode:multiply; }
