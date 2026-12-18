@@ -308,3 +308,74 @@ img.protovibe-brand {
   text-decoration:none;
 }
 .plugin-bonus:is(:hover,:focus-visible) strong:last-child { text-decoration:underline; }
+
+.work-overview .ai-cycle {
+  position:relative;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(92vw,1080px);
+  margin:36px 0;
+}
+.ai-cycle-panel {
+  background:linear-gradient(165deg,#fbfaff,#f5f2fb);
+  border-radius:var(--radius-media);
+  padding:clamp(20px,3vw,40px) 2% 26px;
+  color:#342d45;
+  font-size:clamp(14px,1.15vw,15px);
+  line-height:1.55;
+}
+.ai-cycle ol {
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+}
+.ai-cycle li {
+  margin:0;
+  display:flex;
+  flex-direction:column-reverse;
+  align-items:center;
+  gap:24px;
+}
+.ai-cycle li span { width:88%; text-wrap:pretty; }
+.ai-cycle strong {
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:74%;
+  aspect-ratio:1;
+  padding:0 10%;
+  border-radius:50%;
+  background:linear-gradient(145deg,#6636b0,#3c0d77 65%,#310764);
+  box-shadow:inset 0 2px 3px #ffffff38,0 6px 12px -5px #36156c38,0 18px 34px -12px #43167a40;
+  color:white;
+  font-size:clamp(16px,1.5vw,20px);
+  line-height:1.28;
+  text-align:center;
+  text-wrap:balance;
+}
+.ai-cycle strong::after {
+  content:"";
+  position:absolute;
+  left:104%;
+  top:50%;
+  width:27%;
+  height:10px;
+  transform:translateY(-50%);
+  background:#9278b6;
+  clip-path:polygon(0 42%,calc(100% - 8px) 42%,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,calc(100% - 8px) 58%,0 58%);
+}
+.ai-cycle li:last-child strong::after { display:none; }
+.ai-return { display:block; width:76%; height:clamp(54px,7vw,86px); margin:6px auto; color:#9278b6; }
+.ai-repeat { text-align:center; font-weight:600; color:#481780; }
+@media(max-width:850px) {
+  .ai-cycle-panel { padding:24px 4%; }
+  .ai-cycle ol { grid-template-columns:1fr; gap:36px; }
+  .ai-cycle li { flex-direction:row; gap:5%; }
+  .ai-cycle strong { flex:none; width:clamp(100px,29vw,140px); padding:0 8px; font-size:clamp(13px,3.6vw,16px); }
+  .ai-cycle strong::after { left:50%; top:calc(100% + 18px); width:24px; transform:translate(-50%,-50%) rotate(90deg); }
+  .ai-return { display:none; }
+  .ai-repeat { margin-top:24px; }
+  .ai-repeat::before { content:"↺ "; font-size:20px; }
+}
