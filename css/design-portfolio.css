@@ -129,19 +129,25 @@
   width:calc(var(--length) * 100% / 156);
 }
 .career.months .brand { width:100%; }
-.career.months .bugbug { position:relative; padding:0; display:grid; grid-template-columns:24fr 9fr 49fr; grid-template-rows:100%; }
-.bugbug .period {
+.career.months .job.bugbug {
+  display:grid;
+  grid-template-columns:24fr 9fr 49fr;
+  gap:0;
+}
+.career.months .bugbug .period {
   position:relative;
   border:0;
-  padding:0;
-  height:100%;
+  padding:0 3px;
   min-width:0;
-  background:transparent;
   cursor:help;
 }
-.bugbug .freelance { background:repeating-linear-gradient(135deg,#472d811d 0 2px,transparent 2px 6px); }
-.bugbug .period:first-child { border-radius:var(--radius-control) 0 0 var(--radius-control); }
-.bugbug .period:nth-child(3) { border-radius:0 var(--radius-control) var(--radius-control) 0; }
+.career.months .bugbug .part-time {
+  width:calc(100% - 4px);
+  color:#401e58;
+  font:500 clamp(10px,1.3vw,12px)/1.2 Poppins,sans-serif;
+  background:repeating-linear-gradient(135deg,#472d811a 0 2px,white 2px 6px);
+}
+.bugbug .period:last-child { justify-self:end; }
 .bugbug .period:focus-visible { outline:2px solid #273ce8; }
 .bugbug .period::after {
   content:attr(aria-label);
@@ -162,9 +168,8 @@
 .bugbug .period:last-of-type::after { left:auto; right:0; transform:none; }
 .bugbug .period:is(:hover,:focus)::after { visibility:visible; }
 .bugbug:has(.period:hover) .period:focus:not(:hover)::after { visibility:hidden; }
-.bugbug img { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); pointer-events:none; }
 @media(max-width:600px){
-  .career.months .brand:not(.bugbug) { padding-inline:3px; }
+  .career.months .brand { padding-inline:3px; }
   .bugbug .period::after { white-space:normal; width:136px; }
 }
 .work-overview .job{display:flex;align-items:center;gap:15px;margin:10px 0 10px calc(var(--start)*7.6923%);width:calc(100% - var(--start)*7.6923%);font-size:12px}
