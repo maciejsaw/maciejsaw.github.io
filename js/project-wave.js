@@ -14,8 +14,8 @@
       for (let row = -8; row <= 8; row++) {
         const depth = row / 8;
         const phase = u * 9 + depth * 1.5 + time * 0.00055;
-        const y = height * (0.48 + 0.2 * Math.sin(phase)
-          + 0.08 * Math.cos(phase * 2 - time * 0.0015) + depth * 0.18);
+        const y = height * (0.48 + 0.12 * Math.sin(phase)
+          + 0.048 * Math.cos(phase * 2 - time * 0.0015) + depth * 0.18);
         const intensity = Math.sin(Math.PI * u) * (1 - depth ** 2);
         const size = 1 + intensity * 2;
         ctx.globalAlpha = intensity * 0.42;

@@ -22,7 +22,7 @@
 .design-skills .button, .protovibe a.button{background:#273ce8;color:white;display:inline-block;text-decoration:none;padding:13px 23px;font-weight:bold;font-size:14px}
 .design-skills .button:hover, .protovibe a.button:hover{text-decoration:none;background:#1427c8}
 .design-skills .tile{border-radius:var(--radius-card);overflow:hidden;background-size:cover;background-position:center;margin:26px var(--tile-margin);padding-inline:var(--tile-padding);min-height:var(--section-height)}
-.design-skills .music{background-image:linear-gradient(90deg,#0b0b1280,transparent),url(../images/music.jpg);color:white}
+.design-skills .music{background-image:linear-gradient(90deg,#0b0b1259,transparent),linear-gradient(#ffffff0d,#ffffff0d),url(../images/music.jpg);color:white}
 .design-skills .strategy{background-image:url(../images/strategy-background.jpg)}
 .design-skills .coding{color:white;background-image:linear-gradient(90deg,#111019ed,#111019ad 43%,transparent 72%),url(../images/coding.jpg)}
 .design-skills .tools {
@@ -71,6 +71,12 @@
   margin-top:-400px;
   width:100%;
   background-size:80%;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .film-slot:not(.in-view) .skills__film-image-3d {
+    transform:rotateX(50deg) rotateZ(15deg) translateZ(43px);
+  }
+  .film-slot.in-view .skills__film-image-3d { transition:transform 2s ease; }
 }
 @media(max-width:767px){
   .film-fade .for-film { transform:translateX(16px); }
