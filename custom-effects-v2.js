@@ -8,9 +8,14 @@
   let frame, introStart, pixels;
   let width, height, size;
 
+  function updateOpacity() {
+    const progress = Math.min(1, Math.max(0, window.scrollY * 3 / height));
+    canvas.style.opacity = 1 - progress;
+  }
+
   function draw(time) {
     ctx.clearRect(0, 0, width, height);
-    const remaining = Math.max(0, 1 - Math.max(0, time - introStart) / 1700);
+    const remaining = Math.max(0, 1 - Math.max(0, time - introStart) / 4250);
     const scatter = remaining ** 2 * Math.min(24, width * 0.045);
     for (const point of points) {
       ctx.fillRect(point.x + scatter * point.dx, point.y + scatter * point.dy, size, size);
@@ -23,6 +28,7 @@
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     if (!width || !height) return;
+    updateOpacity();
     const dpr = Math.min(devicePixelRatio, 2);
     canvas.width = width * dpr;
     canvas.height = height * dpr;
@@ -66,6 +72,7 @@
     source.drawImage(mask, 0, 0);
     pixels = source.getImageData(0, 0, mask.width, mask.height).data;
     new ResizeObserver(refresh).observe(canvas);
+    window.addEventListener('scroll', updateOpacity, { passive: true });
     motion.addEventListener('change', refresh);
   };
   mask.src = 'images/hero-x.png';
