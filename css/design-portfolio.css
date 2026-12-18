@@ -242,24 +242,30 @@
 .design-skills{position:relative}
 .work-overview h2{line-height:1.4}
 
+.home-intro {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  min-height:100dvh;
+}
 .hero {
   height: auto;
-  min-height: 88vh;
-  min-height: 88svh;
+  flex:1;
   justify-content: center;
   padding: clamp(32px, 6vh, 80px) var(--home-inset) clamp(56px, 10vh, 120px);
 }
 .hero-particles {
   position:absolute;
   right:0;
-  top:50%;
-  transform:translateY(-50%);
-  width:min(46%,940px);
-  height:96%;
+  top:0;
+  width:52%;
+  height:100vh;
+  height:100dvh;
   pointer-events:none;
 }
 @media (max-width:767px) {
-  .hero-particles { width:54%; top:26%; height:50%; }
+  .hero-particles { width:66%; }
 }
 .hero__container { position:relative; height: auto; padding: 0; max-width: none; }
 .hero__centered { width: 100%; max-width: none; }
@@ -276,7 +282,6 @@
 .hero__subtext, .work-overview p, .card__paragraph, .design-skills p, .music-intro-text { text-wrap:pretty; }
 @media (max-width: 767px) {
 
-  .hero { min-height:76svh; }
   .hero__button-link { margin-top: 18px; }
 }
 
