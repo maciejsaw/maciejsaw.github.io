@@ -88,9 +88,9 @@
 .projects canvas {
   position:absolute;
   --wave-depth:25%;
-  inset:calc(-2 * var(--wave-depth)) 0 auto;
+  inset:calc(-0.4 * var(--wave-depth)) 0 auto;
   width:100%;
-  height:calc(3 * var(--wave-depth));
+  height:calc(1.4 * var(--wave-depth));
   pointer-events:none;
 }
 .projects h2, .projects p { text-align:center; text-wrap:balance; }
