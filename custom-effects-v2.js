@@ -15,7 +15,7 @@
 
   function draw(time) {
     ctx.clearRect(0, 0, width, height);
-    const remaining = Math.max(0, 1 - Math.max(0, time - introStart) / 4250);
+    const remaining = Math.max(0, 1 - Math.max(0, time - introStart) / 3400);
     const scatter = remaining ** 2 * Math.min(24, width * 0.045);
     for (const point of points) {
       ctx.fillRect(point.x + scatter * point.dx, point.y + scatter * point.dy, size, size);
@@ -36,20 +36,19 @@
     ctx.fillStyle = '#e6e6e6';
 
     // Sample the X on a square screen grid with a row at each viewport edge.
-    const scaleY = height / 212;
-    const inset = parseFloat(getComputedStyle(canvas).getPropertyValue('--pan-inset')) || 0;
-    const scaleX = Math.min((width - inset) / 210, scaleY);
-    const rows = Math.max(1, Math.round(height / Math.max(4, scaleX * 1.5)));
+    // Scale both axes equally. Narrow screens crop the mask at the viewport edges.
+    const scale = height / 212;
+    const rows = Math.max(1, Math.round(height / Math.max(4, scale * 1.5)));
     const pitch = height / rows;
     size = pitch * 0.58;
     points = [];
     // The ink in the original mask spans x = 358…581. Crop the right arms.
-    const centerX = width - inset - 84 * scaleX;
+    const centerX = width - Math.min(canvas.parentElement.clientWidth * 0.28, 84 * scale);
     for (let row = 0; row <= rows; row++) {
       const y = row * pitch;
-      const sourceY = Math.round(120 + (y - height / 2) / scaleY);
+      const sourceY = Math.round(120 + (y - height / 2) / scale);
       for (let x = width; x >= 0; x -= pitch) {
-        const sourceX = Math.round(470 + (x - centerX) / scaleX);
+        const sourceX = Math.round(470 + (x - centerX) / scale);
         if (sourceX >= mask.width) continue;
         if (sourceX < 358) break;
         if (pixels[(sourceY * mask.width + sourceX) * 4 + 3] < 128) continue;
