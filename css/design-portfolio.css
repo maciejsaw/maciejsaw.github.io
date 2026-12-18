@@ -343,6 +343,7 @@ img.protovibe-brand {
 .card__list-item { padding:0; margin:6px 0; }
 .footer__link { color:#686868; }
 .card__date, .work-overview time { opacity:1; font-size:14px; line-height:1.65; color:#686868; }
+.card__date .archive-note { display:inline-block; }
 
 #projects .cards__card-holder { padding-inline:0; }
 #projects .card__content { padding-inline:0; }
@@ -478,3 +479,11 @@ img.protovibe-brand {
 }
 .album-youtube svg:last-child { margin-left:auto; }
 .album-youtube:is(:hover,:focus-visible) { background:#eeeef1; text-decoration:none; }
+
+.much-more-container p {
+  max-width:520px;
+  margin:0 22px 24px;
+  font:var(--body-type);
+  text-align:center;
+  text-wrap:balance;
+}
