@@ -391,3 +391,13 @@ img.protovibe-brand {
   .ai-repeat { margin-top:24px; }
   .ai-repeat::before { content:"↺ "; font-size:20px; }
 }
+
+.client-quote { margin:0 auto 36px; max-width:92%; text-align:center; }
+.client-quote img {
+  display:block;
+  margin:auto;
+  height:auto;
+  border-radius:var(--radius-media);
+  box-shadow:0 4px 20px #11112a14,0 0 0 1px #11112a14;
+}
+.client-quote figcaption { color:#686870; padding:12px 0 0; }
