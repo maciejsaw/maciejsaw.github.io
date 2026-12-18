@@ -7,6 +7,17 @@
   let points = [];
   let frame, introStart, pixels;
   let width, height, size;
+  let pointer;
+  const radius = 90;
+
+  function repel(event) {
+    if (event.pointerType !== 'mouse' || motion.matches || !points.length ||
+        canvas.style.opacity === '0') return;
+    pointer = { x: event.clientX, y: event.clientY, time: performance.now() };
+    if (!frame) {
+      frame = requestAnimationFrame(draw);
+    }
+  }
 
   function updateOpacity() {
     const progress = Math.min(1, Math.max(0, window.scrollY * 3 / height));
@@ -14,17 +25,53 @@
   }
 
   function draw(time) {
+    frame = null;
+    if (pointer && time - pointer.time > 80) pointer = null;
+    // The canvas itself moves during the opening pan.
+    const rect = pointer && canvas.getBoundingClientRect();
+    let moving = false;
     ctx.clearRect(0, 0, width, height);
-    const remaining = Math.max(0, 1 - Math.max(0, time - introStart) / 3400);
-    const scatter = remaining ** 2 * Math.min(24, width * 0.045);
+    const remaining = Math.max(0, 1 - Math.max(0, time - introStart) / 1700);
+    const scatter = remaining ** 2 * Math.min(24, width * 0.045) * 0.3;
     for (const point of points) {
-      ctx.fillRect(point.x + scatter * point.dx, point.y + scatter * point.dy, size, size);
+      const x = point.x + scatter * point.dx;
+      const y = point.y + scatter * point.dy;
+      if (pointer && !point.flight) {
+        const dx = x + size / 2 + rect.left - pointer.x;
+        const dy = y + size / 2 + rect.top - pointer.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        if (distance < radius) {
+          const angle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 2.9;
+          point.flight = {
+            start: time, duration: 950 + Math.random() * 650,
+            range: (90 + Math.random() * 150) * Math.sqrt(1 - distance / radius),
+            dx: Math.cos(angle), dy: Math.sin(angle),
+            turns: 2 + Math.random() * 3
+          };
+        }
+      }
+      const flight = point.flight;
+      if (flight && time < flight.start + flight.duration) {
+        moving = true;
+        const t = (time - flight.start) / flight.duration;
+        // A quick dart outward, then a slower return along a wavering path.
+        const travel = flight.range * (t < 0.2
+          ? 1 - (1 - t / 0.2) ** 3
+          : (1 + Math.cos(Math.PI * (t - 0.2) / 0.8)) / 2);
+        const sway = travel * 0.16 * Math.sin(t * flight.turns * 2 * Math.PI);
+        ctx.fillRect(x + travel * flight.dx - sway * flight.dy,
+          y + travel * flight.dy + sway * flight.dx, size, size);
+      } else {
+        point.flight = null;
+        ctx.fillRect(x, y, size, size);
+      }
     }
-    if (remaining > 0) frame = requestAnimationFrame(draw);
+    if (remaining > 0 || moving || pointer) frame = requestAnimationFrame(draw);
   }
 
   function refresh() {
     cancelAnimationFrame(frame);
+    pointer = null;
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     if (!width || !height) return;
@@ -43,7 +90,9 @@
     size = pitch * 0.58;
     points = [];
     // The ink in the original mask spans x = 358…581. Crop the right arms.
-    const centerX = width - Math.min(canvas.parentElement.clientWidth * 0.28, 84 * scale);
+    const viewportWidth = canvas.parentElement.clientWidth;
+    const desktopOffset = viewportWidth >= 1024 ? 0.1 * 224 * scale : 0;
+    const centerX = width - Math.min(viewportWidth * 0.28, 84 * scale) + desktopOffset;
     for (let row = 0; row <= rows; row++) {
       const y = row * pitch;
       const sourceY = Math.round(120 + (y - height / 2) / scale);
@@ -54,6 +103,7 @@
         if (pixels[(sourceY * mask.width + sourceX) * 4 + 3] < 128) continue;
         points.push({
           x: x - size / 2, y: y - size / 2,
+          flight: null,
           dx: Math.random() * 2 - 1, dy: Math.random() * 2 - 1
         });
       }
@@ -70,7 +120,10 @@
     const source = sample.getContext('2d');
     source.drawImage(mask, 0, 0);
     pixels = source.getImageData(0, 0, mask.width, mask.height).data;
-    new ResizeObserver(refresh).observe(canvas);
+    const resize = new ResizeObserver(refresh);
+    resize.observe(canvas);
+    resize.observe(canvas.parentElement);
+    canvas.parentElement.addEventListener('pointermove', repel, { passive: true });
     window.addEventListener('scroll', updateOpacity, { passive: true });
     motion.addEventListener('change', refresh);
   };
