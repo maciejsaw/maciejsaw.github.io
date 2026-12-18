@@ -1,4 +1,6 @@
 :root {
+  --body-type:400 15px/1.65 Poppins,sans-serif;
+  --project-media:min(92%,1080px);
   --section-height:clamp(435px,42vw,540px);
   --tile-margin: max(3%, 50% - 600px);
   /* 9% of the card width, capped at 1200px × .09 */
@@ -10,10 +12,10 @@
 }
 
 .design-skills *{box-sizing:border-box}
-.design-skills{margin:0;color:#101014;font:15px/1.8 Poppins,sans-serif}
+.design-skills{margin:0;color:#101014;font:var(--body-type)}
 .design-skills{margin:0 auto 50px}
 .design-skills section{padding:clamp(44px,7vw,100px) var(--home-inset);display:flex;align-items:center;gap:7%;min-height:var(--section-height)}
-.design-skills h2{font-size:clamp(27px,3vw,38px);letter-spacing:-1px;line-height:1.25;margin:0 0 20px;text-wrap:balance}
+.design-skills h2, .skills__header{font-size:clamp(27px,3vw,38px);letter-spacing:-1px;line-height:1.25;margin:0 0 20px;text-wrap:balance}
 .design-skills section>div{max-width:470px}
 .design-skills p{margin:0 0 20px}
 .design-skills .button, .protovibe a.button{background:#273ce8;color:white;display:inline-block;text-decoration:none;padding:13px 23px;font-weight:bold;font-size:14px}
@@ -95,27 +97,27 @@
 .design-skills .strategy{background-position:30% center}
 }
 
-.design-skills h2, .design-skills h1{font-weight:700}
+.design-skills h2, .skills__header, .design-skills h1{font-weight:700}
 
 .work-overview *{box-sizing:border-box}
-.work-overview{margin:0;color:#101014;font:14px/1.65 Poppins,sans-serif}
+.work-overview{margin:0;color:#101014;font:var(--body-type)}
 .work-overview{padding:clamp(42px,7vw,100px) 0}
 .work-overview article{max-width:620px;margin:0 auto 54px;padding:0 22px}
 .work-overview a{color:#293ce5;font-weight:bold;text-decoration:none}
 .work-overview a:hover{text-decoration:underline}
 .work-overview .logo{display:block;width:133px;height:auto}
-.work-overview .project-title{font-size:26px;line-height:1.4;letter-spacing:-.6px;margin:24px 0 11px}
+.work-overview .project-title, .card__title{font-weight:700;font-size:clamp(23px,2.4vw,26px);line-height:1.3;letter-spacing:-.6px;margin:24px 0 11px}
 .work-overview time{color:#686868}
 .work-overview p{margin:15px 0}
 .work-overview h2{font-size:15px;margin:20px 0 5px}
 .work-overview ul{padding-left:19px;margin:0}
 .work-overview li{margin:6px 0}
-.work-overview figure{width:min(92%,1080px);margin:0 auto 36px}
+.work-overview figure{width:var(--project-media);margin:0 auto 36px}
 .work-overview figure .screen{overflow:hidden;box-shadow:0 4px 20px #11112a14,0 0 0 1px #11112a14}
 .work-overview figure img{display:block;width:100%;height:auto;margin-top:-6.15%}
 .work-overview figcaption{text-wrap:balance;font-size:13px;color:#686870;text-align:center;margin:12px auto 0;max-width:660px}
 .work-overview footer{max-width:620px;margin:48px auto 0;padding:0 22px}
-@media(max-width:600px){.work-overview .project-title{font-size:23px}.work-overview article{margin-bottom:30px}.work-overview figure{margin-bottom:20px}}
+@media(max-width:600px){.work-overview article{margin-bottom:30px}.work-overview figure{margin-bottom:20px}}
 .work-overview h2 + p{margin-top:5px}
 .work-overview{padding-top:0}
 .work-overview header{max-width:620px;margin:auto;padding:0 22px;font-size:16px;line-height:1.65}
@@ -143,9 +145,9 @@
 }
 .career.months .bugbug .part-time {
   width:calc(100% - 4px);
-  color:#401e58;
-  font:500 clamp(10px,1.3vw,12px)/1.2 Poppins,sans-serif;
-  background:repeating-linear-gradient(135deg,#472d811a 0 2px,white 2px 6px);
+  color:#595959;
+  font:300 clamp(10px,1.3vw,12px)/1.2 Poppins,sans-serif;
+  background:repeating-linear-gradient(135deg,#f0f0f0 0 4px,white 4px 12px);
 }
 .bugbug .period:last-child { justify-self:end; }
 .bugbug .period:focus-visible { outline:2px solid #273ce8; }
@@ -255,3 +257,18 @@ img.protovibe-brand {
 .protovibe figure img { margin-top:0; }
 .protovibe figure { margin-bottom:0; }
 .protovibe article { margin-bottom:clamp(28px,4vw,48px); }
+
+.hero__subtext, .music-intro-text, .skills__subtext, .contact-row__text-text,
+.card__paragraph-text, .card__paragraph, .card__list-item { font:var(--body-type); }
+.skills__subtext { margin-top:0; }
+.card__subtitle { font-size:15px; line-height:1.4; font-weight:700; }
+.card__list { margin:0; }
+.card__list-item { padding:0; margin:6px 0; }
+.card__date, .work-overview time { font-size:14px; line-height:1.65; color:#686868; }
+
+#projects .cards__card-holder { padding-inline:0; }
+#projects .card__content { padding-inline:0; }
+#projects .card.with-hero-image { max-width:none; }
+#projects .card__text-near-image { width:100%; max-width:620px; padding-inline:22px; }
+#projects .card__content > .card__image-main { width:var(--project-media); max-width:none; }
+#projects .card__image-main .card__image-main { max-width:100%; }
