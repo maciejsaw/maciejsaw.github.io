@@ -462,9 +462,7 @@ img.protovibe-brand {
   .ai-cycle li { flex-direction:row; gap:5%; }
   .ai-cycle strong { flex:none; width:clamp(100px,29vw,140px); padding:0 8px; font-size:clamp(12px,3.2vw,14px); }
   .ai-cycle strong::after { left:50%; top:calc(100% + 18px); width:24px; transform:translate(-50%,-50%) rotate(90deg); }
-  .ai-return { display:none; }
-  .ai-repeat { margin-top:24px; }
-  .ai-repeat::before { content:"↺ "; font-size:20px; }
+  .ai-return, .ai-repeat { display:none; }
 }
 
 .client-quote { margin:32px auto 14px; max-width:100%; text-align:center; }
